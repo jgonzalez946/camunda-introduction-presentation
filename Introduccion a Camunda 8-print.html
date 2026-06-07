@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introducción a Camunda 8 — Coomeva</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+  <!-- ================= 1 · PORTADA ================= -->
+  <section class="dark" data-screen-label="01 Portada">
+    <div class="frame" style="justify-content:flex-end;padding-bottom:104px;">
+      <p class="kicker anim d1">INTRODUCCIÓN TÉCNICA</p>
+      <h1 class="hero-title anim d2">Introducción a <span class="accent">Camunda&nbsp;8</span></h1>
+      <p class="hero-sub anim d3">Orquestación de procesos nativa en la nube y distribuida.</p>
+      <div class="presenter anim d4">
+        <div class="avatar photo"><img src="assets/autor.jpg" alt="Juan Sebastian Gonzalez Camacho"></div>
+        <div class="pmeta">
+          <div class="pn">Juan Sebastian Gonzalez Camacho</div>
+          <div class="pr">Solution Architect Jr · VortexBird</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2 · AGENDA ================= -->
+  <section class="light" data-screen-label="02 Agenda">
+    <div class="frame">
+      <div class="shead">
+        <p class="kicker anim">Recorrido</p>
+        <h2 class="stitle anim d1">Agenda</h2>
+      </div>
+      <div class="agenda anim d2">
+        <div class="ag-item"><span class="num">01</span><span class="txt">Orquestación de procesos y BPM</span></div>
+        <div class="ag-item"><span class="num">05</span><span class="txt">Modelado: BPMN, DMN y FEEL</span></div>
+        <div class="ag-item"><span class="num">02</span><span class="txt">El cambio de paradigma: 7 → 8</span></div>
+        <div class="ag-item"><span class="num">06</span><span class="txt">Job workers e integración</span></div>
+        <div class="ag-item"><span class="num">03</span><span class="txt">Arquitectura de Camunda 8</span></div>
+        <div class="ag-item"><span class="num">07</span><span class="txt">Despliegue, seguridad y escala</span></div>
+        <div class="ag-item"><span class="num">04</span><span class="txt">El motor Zeebe y la suite</span></div>
+        <div class="ag-item"><span class="num">08</span><span class="txt">Caso VidaSegura + demo en vivo</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3 · BPM ================= -->
+  <section class="light" data-screen-label="03 BPM">
+    <div class="frame">
+      <div class="shead">
+        <p class="kicker anim">Fundamento</p>
+        <h2 class="stitle anim d1">Orquestación de procesos: ¿qué es BPM?</h2>
+      </div>
+      <div class="cols c-6040 mid">
+        <div>
+          <p class="body anim d2" style="font-size:var(--type-lead);margin:0 0 30px;">
+            <strong>Business Process Management</strong> es la disciplina para
+            <strong class="tealtx">optimizar, automatizar y agilizar</strong> las operaciones de
+            una organización, tratando cada proceso como un activo gobernable.
+          </p>
+          <div class="callout anim d3">
+            <strong>Orquestar</strong> es coordinar de forma confiable los pasos de un proceso
+            —humanos, sistemas y reglas— de principio a fin, con visibilidad total de cada instancia.
+          </div>
+          <p class="body anim d4" style="margin-top:28px;color:var(--muted);font-size:var(--type-small);">
+            Camunda lleva esta disciplina a un ciclo de mejora continua, sostenido por estándares abiertos.
+          </p>
+        </div>
+        <div class="anim d3" style="display:flex;justify-content:center;">
+          <img src="assets/bpm-lifecycle.png" alt="Ciclo BPM: Model, Execute, Control, Monitor, Optimize" style="width:100%;max-width:440px;height:auto;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4 · PARADIGMA ================= -->
+  <section class="light" data-screen-label="04 Cambio de paradigma">
+    <div class="frame">
+      <div class="shead">
+        <p class="kicker anim">Por qué migrar</p>
+        <h2 class="stitle anim d1">El cambio de paradigma: Camunda 7 vs Camunda 8</h2>
+      </div>
+      <table class="cmp anim d2">
+        <thead>
+          <tr><th>Dimensión</th><th class="c7">Camunda 7 · Legacy</th><th class="c8">Camunda 8 · Cloud-Native</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Arquitectura</th>
+            <td class="c7">Motor embebido en aplicaciones Java, centrado en la base de datos.</td>
+            <td class="c8">Microservicios nativos en la nube, desplegables de forma independiente.</td>
+          </tr>
+          <tr>
+            <th>Escalabilidad</th>
+            <td class="c7">Escalado vertical, dependiente de RDBMS — el cuello de botella.</td>
+            <td class="c8">Escalado horizontal con Zeebe, procesamiento sin bloqueos (<em>lock-free</em>).</td>
+          </tr>
+          <tr>
+            <th>Seguridad</th>
+            <td class="c7">Gestión de usuarios integrada al motor.</td>
+            <td class="c8">Zero-Trust, OAuth 2.0 y OpenID Connect de extremo a extremo.</td>
+          </tr>
+          <tr>
+            <th>Estado</th>
+            <td class="c7"><span class="eol">● Fin de soporte comunitario · oct 2025</span></td>
+            <td class="c8">Plataforma estratégica con soporte a largo plazo.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= 5 · ARQUITECTURA ================= -->
+  <section class="light" data-screen-label="05 Arquitectura">
+    <div class="frame">
+      <div class="shead">
+        <p class="kicker anim">Visión de conjunto</p>
+        <h2 class="stitle anim d1">Arquitectura de Camunda 8</h2>
+      </div>
+      <div class="arch">
+        <div class="arch-row anim d2" style="grid-template-columns:repeat(2,1fr);">
+          <div class="arch-box">
+            <span class="tagk">Diseño</span>
+            <span class="lbl">Web / Desktop Modeler</span>
+            <span class="desc">Modelado colaborativo de procesos BPMN y decisiones DMN.</span>
+          </div>
+          <div class="arch-box">
+            <span class="tagk">Integración</span>
+            <span class="lbl">Connectors</span>
+            <span class="desc">Conectores listos (REST, Kafka, correo) y SDK para tus job workers.</span>
+          </div>
+        </div>
+        <div class="arch-box core anim d3">
+          <span class="tagk">Núcleo de orquestación</span>
+          <span class="lbl">Zeebe — motor de procesos distribuido</span>
+          <span class="desc">Event-sourced, particionado y sin bloqueos. Ejecuta los modelos BPMN y resuelve los gateways y temporizadores a escala horizontal.</span>
+        </div>
+        <div class="arch-row anim d4" style="grid-template-columns:repeat(3,1fr);">
+          <div class="arch-box">
+            <span class="tagk">Operación</span>
+            <span class="lbl">Operate</span>
+            <span class="desc">Monitoreo y diagnóstico de instancias en vivo.</span>
+          </div>
+          <div class="arch-box">
+            <span class="tagk">Tareas humanas</span>
+            <span class="lbl">Tasklist</span>
+            <span class="desc">Bandeja de tareas de usuario con formularios.</span>
+          </div>
+          <div class="arch-box">
+            <span class="tagk">Analítica</span>
+            <span class="lbl">Optimize</span>
+            <span class="desc">KPIs, cuellos de botella y reportes de proceso.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6 · ZEEBE ================= -->
+  <section class="light" data-screen-label="06 Zeebe">
+    <div class="frame">
+      <div class="shead">
+        <p class="kicker anim">El corazón</p>
+        <h2 class="stitle anim d1">Zeebe: el motor distribuido</h2>
+      </div>
+      <div class="cols c-5050 mid">
+        <ul class="blist anim d2">
+          <li><span class="dot"></span><div><strong>Event sourcing.</strong> Cada cambio se registra como evento inmutable en un log; el estado se reconstruye y se replica.</div></li>
+          <li><span class="dot"></span><div><strong>Particiones &amp; brokers.</strong> El trabajo se reparte en particiones que escalan horizontalmente sin un único punto de contención.</div></li>
+          <li><span class="dot"></span><div><strong>Sin base de datos central.</strong> Se eliminó el cuello de botella RDBMS de Camunda 7.</div></li>
+          <li><span class="dot"></span><div><strong>Procesamiento <em>lock-free</em>.</strong> Alta concurrencia y resiliencia ante fallos por replicación Raft.</div></li>
+        </ul>
+        <div class="anim d3" style="display:flex;flex-direction:column;gap:22px;">
+          <div class="grid grid-2" style="gap:20px;">
+            <div class="stat"><div class="big">∞<span class="u"> horiz.</span></div><div class="cap">Escalado horizontal añadiendo brokers</div></div>
+            <div class="stat"><div class="big">0<span class="u"> locks</span></div><div class="cap">Procesamiento sin bloqueos por partición</div></div>
+          </div>
+          <div class="callout org">
+            Zeebe expone una <strong>API gRPC</strong>: tus servicios despliegan procesos, crean instancias y reciban jobs por streaming.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 7 · SUITE ================= -->
+  <section class="light" data-screen-label="07 Suite de componentes">
+    <div class="frame">
+      <div class="shead">
+        <p class="kicker anim">Alrededor del motor</p>
+        <h2 class="stitle anim d1">La suite: Operate, Tasklist, Optimize, Connectors</h2>
+      </div>
+      <div class="grid grid-4 anim d2">
+        <div class="card">
+          <div class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#00A7B2" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Operate</h3>
+          <p>Inspección de instancias en vivo: incidentes, variables y el camino exacto que tomó cada proceso.</p>
+        </div>
+        <div class="card">
+          <div class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#00A7B2" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h4" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Tasklist</h3>
+          <p>Bandeja de tareas humanas con formularios; asigna, completa y delega los pasos manuales.</p>
+        </div>
+        <div class="card">
+          <div class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#00A7B2" stroke-width="2"><path d="M4 20V4M4 20h16" stroke-linecap="round"/><rect x="8" y="11" width="3" height="6"/><rect x="14" y="7" width="3" height="10"/></svg>
+          </div>
+          <h3>Optimize</h3>
+          <p>Tableros de KPIs, análisis de cuellos de botella y reportes para la mejora continua.</p>
+        </div>
+        <div class="card">
+          <div class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#00A7B2" stroke-width="2"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="M9.5 9.5l5 5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Connectors</h3>
+          <p>Conectores out-of-the-box (REST, Kafka, correo, IA) para integrar sistemas sin código repetitivo.</p>
+        </div>
+      </div>
+      <div class="pills anim d3" style="margin-top:38px;">
+        <span class="pill">Identity · gestión de usuarios y roles</span>
+        <span class="pill teal">Console · administración del clúster</span>
+        <span class="pill org">Web Modeler · diseño colaborativo</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 8 · BPMN ================= -->
+  <section class="light" data-screen-label="08 BPMN">
+    <div class="frame">
+      <div class="shead">
+        <p class="kicker anim">Estándar de modelado · ISO 19510</p>
+        <h2 class="stitle anim d1">BPMN 2.0: modelar el flujo</h2>
+        <p class="lead anim d2" style="font-size:var(--type-lead);color:var(--ink-2);margin-top:18px;">
+          Una notación visual y ejecutable: lo que el negocio dibuja es exactamente lo que el motor corre.
+        </p>
+      </div>
+      <div class="grid grid-4 anim d3" style="margin-top:8px;">
+        <div class="card" style="align-items:center;text-align:center;">
+          <div class="bpmn" style="position:static;height:auto;margin-bottom:20px;">
+            <div class="node ev" style="position:static;"><svg viewBox="0 0 24 24" fill="none" stroke="#001D3B" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg></div>
+          </div>
+          <h3>Eventos</h3>
+          <p>Disparan o cierran el flujo: inicio, fin, mensajes y temporizadores.</p>
+        </div>
+        <div class="card" style="align-items:center;text-align:center;">
+          <div style="width:120px;height:74px;border:2px solid var(--navy);border-radius:12px;margin-bottom:20px;display:flex;align-items:center;justify-content:center;font-family:var(--ff-mono);font-size:24px;color:var(--navy);">Tarea</div>
+          <h3>Tareas</h3>
+          <p>El trabajo: de servicio (código), de usuario o de regla de negocio (DMN).</p>
+        </div>
+        <div class="card" style="align-items:center;text-align:center;">
+          <div style="width:74px;height:74px;border:2px solid var(--teal-deep);transform:rotate(45deg);border-radius:10px;margin-bottom:20px;display:flex;align-items:center;justify-content:center;"><span style="transform:rotate(-45deg);font-size:36px;color:var(--teal-deep);">+</span></div>
+          <h3>Gateways</h3>
+          <p>Bifurcan o unen el flujo: exclusivo, paralelo o basado en eventos.</p>
+        </div>
+        <div class="card" style="align-items:center;text-align:center;">
+          <div style="width:120px;height:74px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+            <svg viewBox="0 0 120 24" width="120" height="24"><line x1="4" y1="12" x2="104" y2="12" stroke="#5e7184" stroke-width="2"/><path d="M104 7l10 5-10 5z" fill="#5e7184"/></svg>
+          </div>
+          <h3>Flujos de secuencia</h3>
+          <p>Conectan los elementos y definen el orden de ejecución del proceso.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 9 · DMN ================= -->
+  <section class="light" data-screen-label="09 DMN">
+    <div class="frame">
+      <div class="shead">
+        <p class="kicker anim">Reglas de negocio · ISO + DMN 1.3</p>
+        <h2 class="stitle anim d1">DMN: las reglas como tablas de decisión</h2>
+      </div>
+      <div class="cols c-4060 mid">
+        <div>
+          <p class="body anim d2" style="margin:0 0 26px;">
+            <strong>DMN</strong> separa la <strong class="tealtx">lógica de decisión</strong> del flujo del proceso.
+            El negocio mantiene las reglas en una tabla legible —sin tocar código— y el motor la evalúa en tiempo real.
+          </p>
+          <ul class="blist anim d3">
+            <li><span class="dot"></span><div>Entradas y salidas explícitas por columna.</div></li>
+            <li><span class="dot"></span><div>Política de <em>hit</em> que resuelve coincidencias múltiples.</div></li>
+            <li><span class="dot"></span><div>Versionable y desplegable junto al proceso.</div></li>
+          </ul>
+        </div>
+        <div class="anim d3">
+          <div style="font-family:var(--ff-mono);font-size:24px;color:var(--muted);margin-bottom:14px;letter-spacing:.04em;">DECISIÓN: Evaluar Elegibilidad</div>
+          <table class="dmn-tbl">
+            <thead>
+              <tr><th class="hit">F</th><th class="in">Edad</th><th class="in">Valor asegurado</th><th class="in">Antecedentes</th><th class="out">Dictamen</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="rule">1</td><td>&lt; 45</td><td>&lt; 200M</td><td>Ninguno</td><td class="verdict">Aprobado</td></tr>
+              <tr><td class="rule">2</td><td>[45..60]</td><td>&lt; 500M</td><td>Leves</td><td class="verdict">Revisión Manual</td></tr>
+              <tr><td class="rule">3</td><td>&gt; 60</td><td>—</td><td>—</td><td class="verdict">Revisión Manual</td></tr>
+              <tr><td class="rule">4</td><td>—</td><td>—</td><td>Graves</td><td class="verdict">Rechazo</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 9b · FEEL ================= -->
+  <section class="light" data-screen-label="10 FEEL">
+    <div class="frame">
+      <div class="shead">
+        <p class="kicker anim">El lenguaje de expresiones de Camunda 8</p>
+        <h2 class="stitle anim d1">FEEL: lógica en línea, sin recompilar</h2>
+      </div>
+      <div class="cols c-4060">
+        <div>
+          <p class="body anim d2" style="margin:0 0 30px;">FEEL —Friendly Enough Expression Language— es el lenguaje estándar  con el que Camunda 8 evalúa condiciones, reglas y mapeos directamente en el modelo.</p>
+          <div class="feel-why anim d3">
+            <div class="row">
+              <div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="#00A7B2" stroke-width="1.9"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="t"><b>Vive en el diagrama.</b> Condiciones de gateway, reglas DMN y mapeos de variables — sin desplegar código.</div>
+            </div>
+            <div class="row">
+              <div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="#00A7B2" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="t"><b>Legible por el negocio.</b> Sintaxis cercana al lenguaje natural; el analista entiende y ajusta la regla.</div>
+            </div>
+            <div class="row">
+              <div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="#00A7B2" stroke-width="1.9"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h3" stroke-linecap="round"/></svg></div>
+              <div class="t"><b>Tipos ricos.</b> Números, fechas, listas, rangos y contextos, con funciones nativas integradas.</div>
+            </div>
+          </div>
+        </div>
+        <div class="feel-list anim d3">
+          <div class="feel-ex">
+            <div class="ctx"><span class="badge org">Gateway</span> ¿Cuál es el dictamen? → Aprobado</div>
+            <span class="codeline"><span class="nm">dictamen</span> = <span class="st">"Aprobado"</span></span>
+          </div>
+          <div class="feel-ex">
+            <div class="ctx"><span class="badge">Regla DMN</span> Entrada · rango de edad</div>
+            <span class="codeline"><span class="nm">edad</span> <span class="kw">in</span> [<span class="st">45</span>..<span class="st">60</span>]</span>
+          </div>
+          <div class="feel-ex">
+            <div class="ctx"><span class="badge nav">Output mapping</span> Marca de tiempo del veredicto</div>
+            <span class="codeline">{ <span class="nm">veredicto</span>: dictamen,<br>&nbsp;&nbsp;<span class="nm">emitidoEn</span>: <span class="fn">now</span>() }</span>
+          </div>
+          <div class="feel-ex">
+            <div class="ctx"><span class="badge">Función nativa</span> ¿Algún antecedente grave?</div>
+            <span class="codeline"><span class="fn">some</span> a <span class="kw">in</span> antecedentes <span class="fn">satisfies</span> a.nivel = <span class="st">"Grave"</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 11 · JOB WORKERS ================= -->
+  <section class="light" data-screen-label="11 Job workers">
+    <div class="frame">
+      <div class="shead">
+        <p class="kicker anim">Integración con tu código</p>
+        <h2 class="stitle anim d1">Job Workers: orquestar tu código</h2>
+      </div>
+      <div class="cols c-5050 mid">
+        <div>
+          <p class="body anim d2" style="margin:0 0 26px;">
+            Cuando el proceso llega a una <strong>tarea de servicio</strong>, Zeebe publica un <strong class="tealtx">job</strong>.
+            Tus <em>workers</em> lo solicitan por <strong>streaming gRPC</strong> (modelo <em>pull</em>),
+            ejecutan la lógica y devuelven el resultado.
+          </p>
+          <ul class="blist anim d3">
+            <li><span class="dot"></span><div>Desacoplamiento total: el motor no llama a tu servicio, tu servicio pide trabajo.</div></li>
+            <li><span class="dot"></span><div>Resiliencia: si un worker cae, el job se reentrega.</div></li>
+            <li><span class="dot"></span><div>Políglota: SDKs para Java, Spring, Node.js, .NET, Python…</div></li>
+          </ul>
+        </div>
+        <div class="anim d3">
+          <div style="font-family:var(--ff-mono);font-size:24px;color:var(--muted);margin-bottom:14px;letter-spacing:.04em;">Worker en Spring Boot</div>
+          <span class="codeline"><span class="cm">// suscribe el worker al tipo de job</span><br>
+<span class="kw">@JobWorker</span>(type = <span class="st">"emitir-poliza"</span>)<br>
+<span class="kw">public</span> PolicyResult handle(ActivatedJob job) {<br>
+&nbsp;&nbsp;var data = job.getVariablesAsType(...);<br>
+&nbsp;&nbsp;<span class="kw">return</span> policyService.issue(data);<br>
+}</span>
+          <div class="callout" style="margin-top:24px;font-size:24px;">
+            El mismo modelo BPMN coordina <strong>servicios, reglas DMN y tareas humanas</strong> sin acoplarlos entre sí.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 11 · DESPLIEGUE ================= -->
+  <section class="light" data-screen-label="12 Despliegue">
+    <div class="frame">
+      <div class="shead">
+        <p class="kicker anim">Modos de operación</p>
+        <h2 class="stitle anim d1">Despliegue: SaaS vs Self-Managed</h2>
+      </div>
+      <div class="deploy anim d2">
+        <div class="dpanel saas">
+          <h3>Camunda 8 SaaS</h3>
+          <div class="sub">Gestionado por Camunda</div>
+          <ul>
+            <li>Clústeres aprovisionados en minutos, sin operar infraestructura.</li>
+            <li>Actualizaciones, respaldos y escalado automáticos.</li>
+            <li>Ideal para iniciar rápido y validar casos de uso.</li>
+          </ul>
+        </div>
+        <div class="dpanel self">
+          <h3>Self-Managed</h3>
+          <div class="sub" style="color:var(--orange-deep);">En tu infraestructura</div>
+          <ul>
+            <li>Despliegue en Kubernetes vía Helm charts o Docker.</li>
+            <li>Control total de datos, red y cumplimiento — clave en banca y seguros.</li>
+            <li>Recomendado para Coomeva por residencia y gobierno de datos.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout org anim d3" style="margin-top:30px;">
+        El modelo BPMN y el código de los workers son <strong>idénticos</strong> en ambos modos: empieza en SaaS y migra a Self-Managed sin reescribir.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 12 · SEGURIDAD Y ESCALA ================= -->
+  <section class="light" data-screen-label="13 Seguridad y escala">
+    <div class="frame">
+      <div class="shead">
+        <p class="kicker anim">No funcional</p>
+        <h2 class="stitle anim d1">Seguridad y escalabilidad</h2>
+      </div>
+      <div class="grid grid-3 anim d2">
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#00A7B2" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+          <div class="tag">Zero-Trust</div>
+          <h3>Identidad federada</h3>
+          <p>OAuth 2.0 y OpenID Connect en cada componente; integración con tu IdP corporativo (Keycloak, Entra ID).</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#00A7B2" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/><circle cx="9" cy="7" r="2" fill="#fff"/><circle cx="15" cy="17" r="2" fill="#fff"/></svg></div>
+          <div class="tag">Escala horizontal</div>
+          <h3>Crece con la demanda</h3>
+          <p>Añade brokers y particiones para sostener millones de instancias sin degradar la latencia.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#00A7B2" stroke-width="2"><path d="M12 3a9 9 0 1 0 9 9" stroke-linecap="round"/><path d="M21 3l-9 9" stroke-linecap="round"/></svg></div>
+          <div class="tag">Resiliencia</div>
+          <h3>Tolerancia a fallos</h3>
+          <p>Replicación Raft entre nodos: ante la caída de un broker, otro retoma sin pérdida de estado.</p>
+        </div>
+      </div>
+      <div class="pills anim d3" style="margin-top:36px;">
+        <span class="pill teal">Auditoría completa por evento</span>
+        <span class="pill">Cifrado en tránsito y reposo</span>
+        <span class="pill org">RBAC por aplicación y recurso</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 13 · CASOS COOMEVA ================= -->
+  <section class="light" data-screen-label="14 Casos Coomeva">
+    <div class="frame">
+      <div class="shead">
+        <p class="kicker anim">Dónde aporta valor</p>
+        <h2 class="stitle anim d1">Casos de uso</h2>
+      </div>
+      <div class="grid grid-3 anim d2">
+        <div class="card">
+          <div class="tag">Seguros</div>
+          <h3>Suscripción de pólizas</h3>
+          <p>Evaluación de riesgo, validación documental y emisión automatizada con reglas DMN versionables.</p>
+        </div>
+        <div class="card">
+          <div class="tag">Salud · EPS</div>
+          <h3>Autorizaciones médicas</h3>
+          <p>Orquestación de aprobaciones, interconsultas y notificaciones con trazabilidad de extremo a extremo.</p>
+        </div>
+        <div class="card">
+          <div class="tag">Cooperativa</div>
+          <h3>Originación de crédito</h3>
+          <p>Scoring, verificación KYC y desembolso, integrando servicios core sin acoplarlos al flujo.</p>
+        </div>
+        <div class="card">
+          <div class="tag">Operaciones</div>
+          <h3>Gestión de siniestros</h3>
+          <p>Recepción, peritaje y liquidación con tareas humanas en Tasklist y SLAs medibles en Optimize.</p>
+        </div>
+        <div class="card">
+          <div class="tag">Cliente</div>
+          <h3>Onboarding de asociados</h3>
+          <p>Alta de afiliados coordinando validaciones, firmas y aprobaciones en un proceso único.</p>
+        </div>
+        <div class="card" style="background:linear-gradient(135deg,var(--navy),var(--navy-3));border-color:var(--navy);">
+          <div class="tag" style="color:var(--teal);">El patrón común</div>
+          <h3 style="color:#fff;">Procesos largos y críticos</h3>
+          <p style="color:#a8c6d3;">Donde hay reglas que cambian, sistemas que integrar y trazabilidad exigida por el regulador.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 14 · CASO VIDASEGURA (BPMN) ================= -->
+  <section class="light" data-screen-label="15 Caso VidaSegura">
+    <div class="frame">
+      <div class="shead">
+        <p class="kicker anim">Caso práctico · lo que veremos en el demo</p>
+        <h2 class="stitle anim d1">Seguros VidaSegura: evaluación de solicitudes</h2>
+        <p class="lead anim d2" style="font-size:26px;color:var(--ink-2);margin-top:16px;max-width:1560px;">
+          Se evalúa la elegibilidad con DMN y, según el dictamen, el flujo <strong>aprueba</strong>, <strong>rechaza</strong>
+          o <strong>escala a revisión manual</strong> del analista antes de emitir o notificar el resultado.
+        </p>
+      </div>
+      <div class="bpmn anim d3">
+        <svg class="wires" viewBox="0 0 1696 560" preserveAspectRatio="none">
+          <defs>
+            <marker id="ah" markerWidth="11" markerHeight="11" refX="8" refY="5" orient="auto">
+              <path d="M0 0 L9 5 L0 10 z" fill="#5e7184"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#5e7184" stroke-width="2.5">
+            <path d="M93 295 L124 295" marker-end="url(#ah)"/>
+            <path d="M336 295 L384 295" marker-end="url(#ah)"/>
+            <path d="M596 295 L633 295" marker-end="url(#ah)"/>
+            <path d="M685 243 L685 90 L1254 90" marker-end="url(#ah)"/>
+            <path d="M737 295 L799 295" marker-end="url(#ah)"/>
+            <path d="M685 347 L685 470 L1254 470" marker-end="url(#ah)"/>
+            <path d="M1011 295 L1058 295" marker-end="url(#ah)"/>
+            <path d="M1162 295 L1360 295 L1360 143" marker-end="url(#ah)"/>
+            <path d="M1110 347 L1110 395 L1360 395 L1360 417" marker-end="url(#ah)"/>
+            <path d="M1466 90 L1547 90" marker-end="url(#ah)"/>
+            <path d="M1466 470 L1547 470" marker-end="url(#ah)"/>
+          </g>
+        </svg>
+
+        <div class="node ev" style="left:27px;top:262px;"><svg viewBox="0 0 24 24" fill="none" stroke="#2f8f4e" stroke-width="2.2"><circle cx="12" cy="12" r="9"/></svg></div>
+        <div class="node task" style="left:124px;top:242px;"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="#0c2742" stroke-width="1.8"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0" stroke-linecap="round"/></svg></span><span class="tt">Llenar datos del asegurado</span></div>
+        <div class="node task t-dmn" style="left:384px;top:242px;"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="#0a8f99" stroke-width="1.8"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><line x1="3.5" y1="11" x2="20.5" y2="11"/><line x1="9.5" y1="5.5" x2="9.5" y2="18.5"/></svg></span><span class="tt">Evaluar Elegibilidad</span></div>
+        <div class="node gw" style="left:648px;top:258px;"><span class="x">&#215;</span></div>
+        <div class="node task" style="left:799px;top:242px;"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="#0c2742" stroke-width="1.8"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0" stroke-linecap="round"/></svg></span><span class="tt">Revisión del Analista</span></div>
+        <div class="node gw" style="left:1073px;top:258px;"><span class="x">&#215;</span></div>
+        <div class="node task t-emit" style="left:1254px;top:37px;"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="#0a8f99" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M3.5 7l8.5 6 8.5-6" stroke-linecap="round"/></svg></span><span class="tt">Emitir Póliza</span></div>
+        <div class="node ev end" style="left:1547px;top:57px;"><svg viewBox="0 0 24 24" fill="none" stroke="#b23b3b" stroke-width="2.6"><circle cx="12" cy="12" r="9"/></svg></div>
+        <div class="node task t-reject" style="left:1254px;top:417px;"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="#e07f1f" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M3.5 7l8.5 6 8.5-6" stroke-linecap="round"/></svg></span><span class="tt">Notificar Rechazo</span></div>
+        <div class="node ev end" style="left:1547px;top:437px;"><svg viewBox="0 0 24 24" fill="none" stroke="#b23b3b" stroke-width="2.6"><circle cx="12" cy="12" r="9"/></svg></div>
+
+        <div class="nlabel" style="left:-15px;top:333px;">Inicia el proceso</div>
+        <div class="nlabel" style="left:1505px;top:128px;">Finaliza el proceso</div>
+        <div class="nlabel" style="left:1505px;top:508px;">Finaliza el proceso</div>
+
+        <div class="glabel" style="left:585px;top:355px;">¿Cuál es el dictamen?</div>
+        <div class="glabel" style="left:1040px;top:182px;">¿Aprobado por el analista?</div>
+
+        <div class="flabel" style="left:950px;top:70px;">Aprobado</div>
+        <div class="flabel" style="left:735px;top:216px;">Revisión Manual</div>
+        <div class="flabel" style="left:940px;top:448px;">Rechazo</div>
+        <div class="flabel" style="left:1232px;top:262px;">Sí</div>
+        <div class="flabel" style="left:1120px;top:360px;">No</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 15 · DEMO ================= -->
+  <section class="dark" data-screen-label="16 Demo en vivo">
+    <div class="frame center" style="padding-bottom:120px;">
+      <p class="kicker anim d1" style="padding: 3px 0px 0px; margin: 250px 0px 0px">Manos a la obra</p>
+      <h2 class="hero-title anim d2" style="font-size:104px;">Demo en vivo</h2>
+      <p class="hero-sub anim d3" style="max-width:1180px;">
+        Modelamos el proceso de VidaSegura en <strong>Camunda Modeler</strong>, lo
+        <strong>desplegamos</strong>, lo <strong>iniciamos desde Tasklist</strong>
+        y observamos las instancias en <strong>Operate</strong>.
+      </p>
+      <div class="pills anim d4" style="margin-top:46px;">
+        <span class="pill teal">1 · Modelar</span>
+        <span class="pill teal">2 · Desplegar</span>
+        <span class="pill teal">3 · Iniciar en Tasklist</span>
+        <span class="pill teal">4 · Monitorear en Operate</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 16 · CIERRE ================= -->
+  <section class="dark" data-screen-label="17 Cierre">
+    <div class="frame" style="justify-content:flex-end;padding-bottom:104px;">
+      <p class="kicker anim d1">Gracias</p>
+      <h2 class="hero-title anim d2" style="font-size:80px;">¿Dudas o Inquietudes?</h2>
+      <p class="hero-sub anim d3">Preguntas, escenarios y próximos pasos para Coomeva Corporativo.</p>
+      <div class="presenter anim d4">
+        <div class="avatar photo"><img src="assets/autor.jpg" alt="Juan Sebastian Gonzalez Camacho"></div>
+        <div class="pmeta">
+          <div class="pn">Juan Sebastian Gonzalez Camacho</div>
+          <div class="pr">Solution Architect Jr · VortexBird</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</deck-stage>
+<script src="deck-stage.js"></script>
+<script>
+(async () => {
+  try { await customElements.whenDefined('deck-stage'); } catch (e) {}
+  const ds = document.querySelector('deck-stage');
+  if (ds) {
+    // Weigh only slide children — same filter as deck-stage.length. Skipping
+    // slotted script/style/template keeps inline Babel/CSS from registering
+    // as stable "content" before the framework has mounted anything.
+    const weigh = () => {
+      let text = 0, media = 0;
+      for (const c of ds.children) {
+        const t = c.tagName;
+        if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEMPLATE') continue;
+        text += (c.textContent || '').trim().length;
+        media += c.querySelectorAll('img,svg,canvas,video').length;
+      }
+      return text + media * 100;
+    };
+    const deadline = Date.now() + 15000;
+    let last = -1, stable = 0;
+    while (Date.now() < deadline) {
+      const n = weigh();
+      if (n > 0 && n === last) { if (++stable >= 2) break; } else { stable = 0; }
+      last = n;
+      await new Promise((r) => setTimeout(r, 250));
+    }
+  }
+  try { await document.fonts.ready; } catch (e) {}
+  // Jump every animation to its end state so print() never captures a slide
+  // mid-entrance. Ordering matters: the 0s-transition style must be live
+  // BEFORE data-deck-active is set so attribute-keyed transitions don't
+  // start a (now-0s) run from the pre-active base.
+  const st = document.createElement('style');
+  st.textContent = '*,*::before,*::after{animation-delay:-99s !important;animation-duration:.001s !important;animation-iteration-count:1 !important;animation-fill-mode:both !important;animation-play-state:running !important;transition-duration:0s !important}';
+  document.head.appendChild(st);
+  for (const d of document.querySelectorAll('deck-stage')) {
+    for (const c of d.children) {
+      const t = c.tagName;
+      if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEMPLATE') continue;
+      c.setAttribute('data-deck-active', '');
+    }
+  }
+  try {
+    const sweep = () => {
+      for (const a of document.getAnimations()) {
+        try { a.finish(); } catch (e) {
+          try { a.currentTime = (a.effect && a.effect.getComputedTiming().duration) || 0; a.pause(); } catch (e2) {}
+        }
+      }
+    };
+    sweep();
+    await new Promise((r) => requestAnimationFrame(r));
+    sweep();
+    await new Promise((r) => requestAnimationFrame(r));
+  } catch (e) {}
+  setTimeout(() => { try { window.print(); } catch (e) {} }, 200);
+})();
+</script>
+</body>
+</html>
